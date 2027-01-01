@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
-<title>Nueve casas en 3D</title><meta name="description" content="Recorridos 3D de nueve casas campestres ampliables, en estilo moderno, tradicional colombiano y western.">
+<title>Doce casas en 3D</title><meta name="description" content="Recorridos 3D de doce casas campestres ampliables: tres pensadas para el lote y nueve en estilo moderno, tradicional colombiano y western.">
 <style>
 *{box-sizing:border-box}[hidden]{display:none!important}
 html,body{margin:0;height:100%;overflow:hidden;background:#24332f;color:#1f2b28;font:16px/1.4 "Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif}
@@ -18,9 +18,22 @@ button:hover{background:#ece8dc}button[aria-pressed=true]{background:#24332f;col
 #carga,#error{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:#fbfaf5;padding:16px 22px;border-radius:9px;text-align:center}
 #palanca{position:fixed;left:22px;bottom:205px;width:104px;height:104px;border-radius:50%;background:#fbfaf566;border:2px solid #fbfaf5;touch-action:none}#palanca i{position:absolute;inset:30px;border-radius:50%;background:#fbfaf5}
 @media(max-width:700px){button{padding:0 10px;font-size:14px}.et{font-size:9px;padding:1px 3px}}
+#bmenu{display:none}
+/* telefonos y tabletas: solo la casa; los controles salen con un boton */
+@media(max-width:700px),(pointer:coarse){
+#bmenu{position:fixed;z-index:3;top:max(10px,env(safe-area-inset-top));left:max(10px,env(safe-area-inset-left));display:flex;align-items:center;gap:10px;padding:0 14px 0 12px;font-size:15px;border-radius:22px;background:#fbfaf5e0}#bmenu b{font-weight:600}
+#bmenu i{width:16px;height:12px;border:solid currentColor;border-width:2px 0;position:relative}#bmenu i:after{content:"";position:absolute;left:0;right:0;top:3px;height:2px;background:currentColor}
+#arriba{top:calc(max(10px,env(safe-area-inset-top)) + 52px)}
+body:not(.abierto) #arriba,body:not(.abierto) #abajo .fila,body.abierto #ayuda,body.abierto #leyenda,body.abierto #palanca{display:none}
+#ayuda{transition:opacity .6s}#ayuda.ida{opacity:0}
+#bpausa{background:#fbfaf5e0;border-radius:22px}#leyenda{padding:8px 14px;font-size:14px;background:#fbfaf5e0}#leyenda b{font-size:16px}
+#palanca{left:max(18px,env(safe-area-inset-left));bottom:calc(max(12px,env(safe-area-inset-bottom)) + 34px);width:88px;height:88px;opacity:.6}#palanca i{inset:25px}}
+@media(max-width:700px){.largo{display:none}}
+@media(prefers-reduced-motion:reduce){#ayuda{transition:none}}
 </style></head><body>
 <div id="lienzo" role="application" aria-label="Vista 3D de la casa"></div>
-<div id="arriba"><div id="menu"><nav class="fila" aria-label="Estilo"><button data-estilo="moderno">Moderno</button><button data-estilo="tradicional">Tradicional colombiano</button><button data-estilo="western">Western</button></nav><div id="casas" class="fila" role="group" aria-label="Casa"></div></div>
+<button id="bmenu" aria-expanded="false" aria-controls="arriba abajo"><i aria-hidden="true"></i><b></b></button>
+<div id="arriba"><div id="menu"><nav class="fila" aria-label="Estilo"><button data-estilo="lote">Para el lote</button><button data-estilo="moderno">Moderno</button><button data-estilo="tradicional">Tradicional<span class="largo"> colombiano</span></button><button data-estilo="western">Western</button></nav><div id="casas" class="fila" role="group" aria-label="Casa"></div></div>
 <div class="fila"><span id="area"></span><button id="bamp">Ampliada</button><button id="btecho">Techo</button><button id="bpiso">Ver primer piso</button><button id="beti">Medidas</button></div></div>
 <div id="palanca" hidden><i></i></div>
 <div id="abajo"><div id="leyenda" hidden aria-live="polite"><b></b><span></span></div><p id="ayuda"></p><button id="bpausa" hidden>Pausar</button><div id="paradas" class="fila" role="group" aria-label="Espacios" hidden></div>
